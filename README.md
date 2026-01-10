@@ -139,4 +139,114 @@ Customize colors and styles in `tailwind.config.js`.
 - The frontend expects the backend API to be available at the configured `VITE_API_URL`
 - All API requests include JWT tokens automatically via axios interceptors
 
+## 🚢 Deployment to Vercel
+
+### Prerequisites
+- GitHub account with access to the repository
+- Vercel account (free tier available)
+
+### Step 1: Push to GitHub
+
+**Option A: Using Personal Access Token (Recommended)**
+```bash
+# 1. Create a Personal Access Token on GitHub:
+#    - Go to GitHub Settings > Developer settings > Personal access tokens > Tokens (classic)
+#    - Generate new token with 'repo' scope
+
+# 2. Push using token (replace YOUR_TOKEN with your actual token):
+git push https://YOUR_TOKEN@github.com/voxosolution-blip/Lakshan_productsERP_frontend.git main
+```
+
+**Option B: Using SSH**
+```bash
+# 1. Set up SSH key and add to GitHub account
+# 2. Change remote to SSH:
+git remote set-url origin git@github.com:voxosolution-blip/Lakshan_productsERP_frontend.git
+# 3. Push:
+git push -u origin main
+```
+
+**Option C: Using GitHub CLI**
+```bash
+# 1. Install GitHub CLI
+# 2. Authenticate: gh auth login
+# 3. Push:
+git push -u origin main
+```
+
+### Step 2: Deploy to Vercel
+
+**Method 1: Via Vercel Dashboard (Recommended)**
+1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
+2. Click "Add New Project"
+3. Import your GitHub repository: `voxosolution-blip/Lakshan_productsERP_frontend`
+4. Configure project:
+   - **Project Name**: `Dev_Host` (or your preferred name)
+   - **Framework Preset**: Vite (auto-detected)
+   - **Root Directory**: `./` (frontend folder is root)
+   - **Build Command**: `npm run build` (auto-detected)
+   - **Output Directory**: `dist` (auto-detected)
+   - **Install Command**: `npm install` (auto-detected)
+5. Add Environment Variables if needed:
+   - `VITE_API_URL`: Your backend API URL
+6. Click "Deploy"
+
+**Method 2: Via Vercel CLI**
+```bash
+# 1. Install Vercel CLI
+npm i -g vercel
+
+# 2. Navigate to frontend directory
+cd frontend
+
+# 3. Deploy
+vercel
+
+# 4. Follow prompts:
+#    - Set up and deploy? Yes
+#    - Project name: Dev_Host
+#    - Directory: ./
+#    - Override settings? No (uses vercel.json)
+```
+
+### Vercel Configuration
+
+The project includes a `vercel.json` file with:
+- ✅ Build command: `npm run build`
+- ✅ Output directory: `dist`
+- ✅ SPA routing configured (all routes redirect to index.html)
+- ✅ Security headers
+- ✅ Cache control for assets
+
+### Post-Deployment
+
+After deployment:
+1. **Set Environment Variables** in Vercel Dashboard:
+   - Go to Project Settings > Environment Variables
+   - Add `VITE_API_URL` with your production API URL
+   - Redeploy to apply changes
+
+2. **Custom Domain** (Optional):
+   - Go to Project Settings > Domains
+   - Add your custom domain
+
+3. **Auto-Deployment**:
+   - Vercel automatically deploys on every push to `main` branch
+   - Preview deployments are created for pull requests
+
+## 🔧 Troubleshooting
+
+### Build Fails on Vercel
+- Ensure all dependencies are in `package.json` (not missing React/React-DOM)
+- Check Node.js version compatibility (Vercel uses Node 18+ by default)
+- Review build logs in Vercel dashboard
+
+### Routing Issues (404 on refresh)
+- Verify `vercel.json` includes rewrites for SPA routing
+- Ensure all routes redirect to `/index.html`
+
+### Environment Variables Not Working
+- Remember Vercel env vars must start with `VITE_` to be available in the build
+- Redeploy after adding/modifying environment variables
+
 
